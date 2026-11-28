@@ -1,0 +1,42 @@
+name: CI/CD Workflow
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+
+      - name: Install backend dependencies
+        working-directory: ./giftlink-backend
+        run: npm install
+
+      - name: Run backend tests
+        working-directory: ./giftlink-backend
+        run: npm test
+
+      - name: Install sentiment dependencies
+        working-directory: ./sentiment
+        run: npm install
+
+      - name: Verify sentiment service module
+        working-directory: ./sentiment
+        run: node -e "require('natural'); console.log('Sentiment dependencies verified');"
+
+      - name: Install frontend dependencies and build
+        working-directory: ./giftlink-frontend
+        run: |
+          npm install --legacy-peer-deps
+          CI=false npm run build

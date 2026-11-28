@@ -1,0 +1,21 @@
+.register-card {
+    background-color: #fff;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.register-card .form-label {
+    font-weight: 600;
+}
+
+.register-card .btn-primary {
+    background-color: #0056b3;
+    border: none;
+}
+
+.register-card .btn-primary:hover {
+    background-color: #004494;
+}
+
+.register-card .text-primary {
+    color: #0056b3;
+}
